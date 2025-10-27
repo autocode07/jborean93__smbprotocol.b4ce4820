@@ -372,10 +372,6 @@ class SMB2NegotiateContextRequest(Structure):
         elif con_type == NegotiateContextType.SMB2_SIGNING_CAPABILITIES:
             return SMB2SigningCapabilities
 
-    def _padding_size(self, structure):
-        data_size = len(structure["data"])
-        return 8 - (data_size % 8 or 8)
-
 
 class SMB2PreauthIntegrityCapabilities(Structure):
     """
