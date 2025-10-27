@@ -635,18 +635,6 @@ class DateTimeField(Field):
             raise InvalidFieldDefinition(f"DateTimeField type must have a size of 8 not {size}")
         super().__init__(size=8, **kwargs)
 
-    def _pack_value(self, value):
-        utc_tz = datetime.timezone.utc
-        utc_dt = value.replace(tzinfo=value.tzinfo if value.tzinfo else utc_tz)
-        td = utc_dt.astimezone(utc_tz) - datetime.datetime(1970, 1, 1, 0, 0, 0, tzinfo=utc_tz)
-        epoch_time_ms = td.microseconds + (td.seconds + td.days * 24 * 3600) * 10**6
-        ns100 = self.EPOCH_FILETIME + (epoch_time_ms * 10)
-
-        struct_string = self._endian_prefix + self._get_struct_format(8)
-        bytes_value = struct.pack(struct_string, ns100)
-
-        return bytes_value
-
     def _parse_value(self, value):
         if value is None:
             datetime_value = datetime.datetime.today()
