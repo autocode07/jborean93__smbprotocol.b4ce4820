@@ -727,7 +727,7 @@ class UuidField(Field):
         return str(uuid_value)
 
 
-class EnumField(IntField):
+class EnumField():
     def __init__(self, enum_type, enum_strict=True, **kwargs):
         self.enum_type = enum_type
         self.enum_strict = enum_strict
